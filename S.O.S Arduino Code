@@ -1,0 +1,54 @@
+void setup() {
+  pinMode(13, OUTPUT);       // pin 13 will send power out
+}
+
+void loop() {
+  // --- S: three short flashes ---
+  digitalWrite(13, HIGH);    // LED on
+  delay(200);                // short flash
+  digitalWrite(13, LOW);     // LED off
+  delay(200);                // gap
+
+  digitalWrite(13, HIGH);
+  delay(200);
+  digitalWrite(13, LOW);
+  delay(200);
+
+  digitalWrite(13, HIGH);
+  delay(200);
+  digitalWrite(13, LOW);
+  delay(200);
+
+  // --- O: three LONG flashes ---
+  digitalWrite(13, HIGH);    // LED on
+  delay(600);                // long flash
+  digitalWrite(13, LOW);     // LED off
+  delay(200);                // gap
+
+  digitalWrite(13, HIGH);
+  delay(600);
+  digitalWrite(13, LOW);
+  delay(200);
+
+  digitalWrite(13, HIGH);
+  delay(600);
+  digitalWrite(13, LOW);
+  delay(200);
+  // --- S again ---
+  digitalWrite(13, HIGH);    // LED on
+  delay(200);                // short flash
+  digitalWrite(13, LOW);     // LED off
+  delay(200);                // gap
+
+  digitalWrite(13, HIGH);
+  delay(200);
+  digitalWrite(13, LOW);
+  delay(200);
+
+  digitalWrite(13, HIGH);
+  delay(200);
+  digitalWrite(13, LOW);
+  delay(200);
+  // --- pause before repeating the word --
+  delay(2000);
+}
