@@ -66,3 +66,25 @@ This demonstrates an important security principle: never blindly trust software 
 
 Project evidence
 Wokwi simulation: https://wokwi.com/projects/482751236926511105
+
+
+
+-Day 7 – Building a Blinking LED Circuit Using a Breadboard
+
+What I did:
+
+I built a blinking LED circuit in Wokwi using an Arduino Uno, a half breadboard, a 220 Ω resistor and an LED. I connected Arduino pin 13 to the resistor, then connected the resistor to the LED's anode (A). I connected the cathode (C) to the negative rail, which was connected to Arduino GND.
+
+I used my Blink code to make the LED turn ON and OFF every 1000 milliseconds.
+
+What I learned:
+
+I learned how the breadboard's internal connections work. Holes within the same numbered strip (a–e) are electrically connected, while different numbered strips are isolated unless connected by a wire or component.
+
+I also learned why a resistor is needed in series with an LED to limit the current and protect it from damage.
+
+Mistake I identified:
+
+If both LED legs are placed in the same numbered strip, the anode and cathode become electrically connected through the breadboard. This bypasses the LED's intended circuit path, so it will not light up properly.
+
+Key takeaway: I now understand how to use breadboard rows to create electrical connections and build a simple external LED circuit controlled by an Arduino.
