@@ -88,3 +88,5 @@ Mistake I identified:
 If both LED legs are placed in the same numbered strip, the anode and cathode become electrically connected through the breadboard. This bypasses the LED's intended circuit path, so it will not light up properly.
 
 Key takeaway: I now understand how to use breadboard rows to create electrical connections and build a simple external LED circuit controlled by an Arduino.
+
+Screenshot:  [Day 7 Circuit](images/day-7-blinking-led-circuit.png)
