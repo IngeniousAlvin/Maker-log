@@ -90,3 +90,82 @@ If both LED legs are placed in the same numbered strip, the anode and cathode be
 Key takeaway: I now understand how to use breadboard rows to create electrical connections and build a simple external LED circuit controlled by an Arduino.
 
 Screenshot:  [Day 7 Circuit](images/day-7-blinking-led-circuit.png)
+
+### Day 8 – Button Inputs and Making the Arduino Listen
+
+What I did:
+
+I extended my Day 7 Arduino project by adding a pushbutton to the Arduino Uno while keeping the existing LED connected to pin 13. I connected one side of the button to digital pin 2 and the other side to GND.
+
+I used `INPUT_PULLUP` to configure pin 2 as an input with the Arduino's built-in pull-up resistor. I then used `digitalRead(2)` to detect whether the button was pressed or released.
+
+I programmed the LED to turn ON when the button was pressed and OFF when it was released.
+
+What I learned:
+
+I learned the difference between INPUT and OUTPUT pins. An OUTPUT pin sends a signal, while an INPUT pin reads a signal from an external component.
+
+I also learned about floating pins, which can produce unpredictable readings when they are not connected to a defined HIGH or LOW state.
+
+Using `INPUT_PULLUP` solves this problem by holding the input HIGH internally until the button connects it to GND.
+
+I also learned about inverted logic:
+- Button released = HIGH.
+- Button pressed = LOW.
+
+  void setup() {
+  pinMode(2, INPUT_PULLUP);   // pin 2 READS the button (with the built-in resistor)
+  pinMode(13, OUTPUT);        // pin 13 drives the LED
+}
+
+void loop() {
+  int buttonState = digitalRead(2);   // read the button and store the answer
+
+  if (buttonState == LOW) {           // LOW means pressed (inverted logic)
+    digitalWrite(13, HIGH);           // pressed: LED on
+  } else {
+    digitalWrite(13, LOW);            // not pressed: LED off
+  }
+}
+
+
+
+Exercise – Reversing the LED behaviour:
+
+I changed the condition in my code so that the LED stays ON when the button is not pressed and turns OFF when the button is pressed.
+
+void setup() {
+  pinMode(2, INPUT_PULLUP);   // pin 2 READS the button (with the built-in resistor)
+  pinMode(13, OUTPUT);        // pin 13 drives the LED
+}
+
+void loop() {
+  int buttonState = digitalRead(2);   // read the button and store the answer
+
+  if (buttonState == HIGH) {           // HIGH means pressed (inverted logic)
+    digitalWrite(13, HIGH);           // pressed: LED on
+  } else {
+    digitalWrite(13, LOW);            // not pressed: LED off
+  }
+}
+
+
+Security lens:
+
+If a smart lock relied on a physical button, an attacker could potentially tamper with or manipulate the wires behind it. For example:
+  -Faking a press: anyone who reaches the two wires behind the button can touch them together (with a paperclip, say). The Arduino sees LOW and thinks the button was pressed. If that button meant "unlock", the door opens,    with no code, key or app needed. This is a real attack on office doors that have an "exit" button inside: attackers reach the button's wiring and short it.
+  -Cutting the wires: the button now does nothing. On a lock, that could stop someone opening the door from inside, which is a safety problem as well as a security one.
+  -Tapping in: an attacker could connect their own device to the wires and send fake presses remotely.
+
+The big lesson: the device trusted a simple signal without checking where it came from. Real designs defend against this by:
+  -keeping security-critical wiring on the protected side (inside the house, not outside);
+  -requiring authentication (a PIN, card or app) instead of a bare contact;
+  -adding tamper detection, so the device notices if its case is opened or wires are cut.
+
+
+
+Key takeaway: I now understand how an Arduino receives input from physical components, interprets button states and uses those readings to control outputs.
+
+Screenshot: [Day 8 button](images/day-8-button-input.png)
+
+
