@@ -168,4 +168,62 @@ Key takeaway: I now understand how an Arduino receives input from physical compo
 
 Screenshot: [Day 8 button](images/day-8-button-input.png)
 
+### Day 9 – Potentiometers, Analog Inputs and the Serial Monitor
+
+**What I did:**
+
+I extended my Arduino Uno project by adding a potentiometer while keeping the LED connected to digital pin 13. I connected the potentiometer's VCC leg to 5V, GND to Arduino GND and SIG to analog pin A0.
+
+I used `analogRead(A0)` to read the potentiometer's position and display the readings through the Serial Monitor at a baud rate of 9600.
+
+As I turned the potentiometer, I observed the values changing between 0 and 1023.
+
+**What I learned:**
+
+I learned the difference between digital and analog signals.
+
+- Digital signals have two possible states: HIGH or LOW.
+- Analog inputs measure a range of values rather than just two states.
+
+I also learned that the Arduino Uno converts the voltage measured at an analog input into a number between 0 and 1023. This is because its 10-bit ADC (Analog-to-Digital Converter) provides 1024 possible reading levels.
+
+The Serial Monitor allows me to see what the Arduino is reading in real time, making it useful for testing and debugging code.
+
+I also learned the purpose of `Serial.begin(9600)`, which establishes serial communication between the Arduino and the computer.
+
+**Exercise – Controlling the LED with the potentiometer:**
+
+I modified my code using an `if/else` statement and the greater-than (`>`) comparison operator.
+
+The LED turns ON when the potentiometer reading is above 512 and turns OFF when the reading is 512 or below.
+
+**Key takeaway:** I now understand how an Arduino reads changing analog values, converts voltage into digital numbers, and uses those readings to control physical components. I also learned how to use the Serial Monitor to observe and debug a program while it is running.
+
+This is the code you need for the exercise. It combines the potentiometer reading, Serial Monitor output, and LED control.
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(13, OUTPUT);
+}
+
+void loop() {
+  int knobValue = analogRead(A0);
+
+  Serial.println(knobValue);
+
+  if (knobValue > 512) {
+    digitalWrite(13, HIGH);
+  } else {
+    digitalWrite(13, LOW);
+  }
+
+  delay(100);
+}
+
+### Circuit Screenshot
+
+Here is my Arduino potentiometer circuit showing the analog readings in the Serial Monitor.
+
+![Day 9 - Potentiometer and Serial Monitor](images/day-9-potentiometer.png)
+
 
