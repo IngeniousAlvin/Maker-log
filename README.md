@@ -7,9 +7,9 @@ My daily log of learning electronics, Arduino and hardware security.
 - Day 3: I wrote and used code to do Morse code using the Arduino Uno and an LED
    https://github.com/IngeniousAlvin/Maker-log/blob/main/S.O.S%20Arduino%20Code
   
-- Day 4: Ohm's law, I = V ÷ R; 220 Ω gives about 14 mA.
+### Day 4: Ohm's law, I = V ÷ R; 220 Ω gives about 14 mA.
 
-- Day 6 – Three-LED Traffic Light System 🚦
+### Day 6 – Three-LED Traffic Light System 🚦
 Project overview
 
 A three-LED traffic light simulation built using an Arduino Uno. The system cycles through red, red + amber, green, and amber, using timed intervals to simulate a real traffic light.
@@ -69,7 +69,7 @@ Wokwi simulation: https://wokwi.com/projects/482751236926511105
 
 
 
--Day 7 – Building a Blinking LED Circuit Using a Breadboard
+### Day 7 – Building a Blinking LED Circuit Using a Breadboard
 
 What I did:
 
