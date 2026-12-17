@@ -226,4 +226,46 @@ Here is my Arduino potentiometer circuit showing the analog readings in the Seri
 
 ![Day 9 - Potentiometer and Serial Monitor](images/day-9-potentiometer.png)
 
+### Day 10 – Reading Datasheets, LED Specifications and UART Security
 
+**What I did:**
+
+I learned how to read electronic component datasheets, which are documents provided by manufacturers explaining a component's specifications, operating conditions and limitations.
+
+I explored the key specifications of a red LED, including forward voltage (V_F), forward current (I_F) and absolute maximum current.
+
+I also learned why it is important to check a component's datasheet before using it in a circuit, rather than relying on assumptions about its electrical requirements.
+
+**What I learned:**
+
+I learned the meaning of three important LED specifications:
+
+- **Forward voltage (V_F):** The voltage required across an LED for it to operate. A typical red LED has a forward voltage of approximately 1.8–2.2 V.
+- **Forward current (I_F):** The current flowing through the LED during normal operation. A typical value is around 20 mA.
+- **Absolute maximum ratings:** The electrical limits that must not be exceeded because doing so could damage the component.
+
+I also learned that LED colour affects forward voltage. Blue and white LEDs generally require a higher forward voltage, approximately 3 V, compared with red LEDs.
+
+**Task 2 – Calculating a resistor for a blue LED:**
+
+I applied Ohm's Law to calculate the resistor required when connecting a blue LED to a 5 V Arduino output.
+
+- Supply voltage = 5 V.
+- Blue LED forward voltage = 3 V.
+- Desired current = 15 mA (0.015 A).
+- Voltage across the resistor = 5 V − 3 V = 2 V.
+- Calculated resistance = 2 V ÷ 0.015 A = approximately 133.3 Ω.
+
+I learned that 150 Ω is a suitable standard resistor value because it is higher than the calculated resistance and keeps the current below the desired 15 mA.
+
+**Security lens – UART debug ports:**
+
+I learned that UART debug ports are communication interfaces commonly found on electronic circuit boards. They use connections such as TX, RX and GND to allow engineers to communicate directly with a device during development and troubleshooting.
+
+These ports can also create security risks if they are accessible to unauthorised people.
+
+An attacker with physical access to a device could potentially use an exposed UART port to observe debug messages, retrieve sensitive information or interact with the device's internal system.
+
+Manufacturers can reduce these risks by disabling debug interfaces in production, restricting access through authentication, removing unnecessary debug functionality and protecting exposed connection points.
+
+.
